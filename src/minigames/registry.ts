@@ -1,0 +1,22 @@
+import type { MGDef } from './types';
+import { arco, baloncesto, dardos, footChallenge, penaltis } from './games1';
+import { bolos, dron, laberinto, parkour, race } from './games2';
+import { EscapeRoom, Memory, Puzzle, TreasureHunt } from './reactGames';
+
+export const GAMES: MGDef[] = [
+  { id: 'dardos', es: 'Dardos', hy: 'Դարթս', icon: '🎯', desc: ['Apunta y lanza. Escucha los números en español.', 'Նշան բռնիր և նետիր։ Լսիր թվերն իսպաներեն։'], how: 'Mueve el ratón / el dedo y suelta para lanzar.', time: [90, 75, 60], target: [150, 220, 300], create: dardos },
+  { id: 'arco', es: 'Tiro con arco', hy: 'Աղեղնաձգություն', icon: '🏹', desc: ['Tensa el arco y acierta en la diana. ¡Cuidado con el viento!', 'Ձգիր աղեղը և խոցիր թիրախը։ Զգույշ՝ քամուց։'], how: 'Mantén pulsado para tensar, apunta arriba/abajo y suelta.', time: [90, 75, 60], target: [40, 50, 60], create: arco },
+  { id: 'futbol', es: 'Football Challenge', hy: 'Ֆուտբոլային մարտահրավեր', icon: '⚽', desc: ['Tira a las dianas que se mueven en la portería.', 'Հարվածիր դարպասում շարժվող թիրախներին։'], how: 'Toca una diana para tirar.', time: [45, 45, 45], target: [100, 150, 200], create: footChallenge },
+  { id: 'penaltis', es: 'Penalty Shootout', hy: '11-մետրանոցների շարք', icon: '🥅', desc: ['Diez penaltis contra el portero.', 'Տասը 11-մետրանոց դարպասապահի դեմ։'], how: 'Toca donde quieres tirar.', time: [90, 90, 90], target: [5, 6, 7], create: penaltis },
+  { id: 'baloncesto', es: 'Baloncesto', hy: 'Բասկետբոլ', icon: '🏀', desc: ['Lanza el balón a la canasta.', 'Նետիր գնդակը զամբյուղի մեջ։'], how: 'Arrastra hacia atrás (como un tirachinas) y suelta.', time: [60, 60, 60], target: [10, 14, 15], create: baloncesto },
+  { id: 'bolos', es: 'Bolos', hy: 'Բոուլինգ', icon: '🎳', desc: ['Derriba los bolos. Cinco tiradas.', 'Տապալիր կեգլիները։ Հինգ նետում։'], how: 'Mueve para apuntar, mantén para la fuerza y suelta.', time: [120, 120, 120], target: [25, 32, 38], create: bolos },
+  { id: 'bici', es: 'Carrera de bicicletas', hy: 'Հեծանվավազք', icon: '🚲', desc: ['Tres vueltas contra tres ciclistas.', 'Երեք շրջան երեք հեծանվորդի դեմ։'], how: '⬅/➡ o toca la izquierda/derecha para girar.', time: [180, 180, 180], target: [100, 140, 160], create: race('bici') },
+  { id: 'kart', es: 'Carrera de karts', hy: 'Կարտինգ', icon: '🏎️', desc: ['Gana la carrera. Las flechas verdes dan turbo.', 'Հաղթիր մրցավազքում։ Կանաչ սլաքները արագացնում են։'], how: '⬅/➡ o toca la izquierda/derecha para girar.', time: [150, 150, 150], target: [100, 140, 160], create: race('kart') },
+  { id: 'parkour', es: 'Parkour', hy: 'Պարկուր', icon: '🤸', desc: ['Corre, salta obstáculos y coge monedas.', 'Վազիր, ցատկիր խոչընդոտների վրայով և հավաքիր մետաղադրամներ։'], how: 'Toca o Space para saltar. ¡Doble salto!', time: [60, 60, 60], target: [120, 180, 240], create: parkour },
+  { id: 'tesoro', es: 'Treasure Hunt', hy: 'Գանձի որոնում', icon: '💎', desc: ['Lee la pista en español y encuentra el tesoro.', 'Կարդա հուշումը իսպաներեն և գտիր գանձը։'], how: 'Toca la casilla correcta.', time: [150, 120, 100], target: [70, 80, 90], Comp: TreasureHunt },
+  { id: 'laberinto', es: 'Laberinto 3D', hy: '3D լաբիրինթոս', icon: '🌀', desc: ['Encuentra la salida naranja. Escucha las pistas.', 'Գտիր նարնջագույն ելքը։ Լսիր հուշումները։'], how: 'WASD / flechas. En el móvil: toca izquierda/centro/derecha.', time: [150, 180, 210], target: [40, 40, 40], create: laberinto },
+  { id: 'memoria', es: 'Memory', hy: 'Հիշողություն', icon: '🧠', desc: ['Encuentra las parejas: palabra y dibujo.', 'Գտիր զույգերը՝ բառ և նկար։'], how: 'Toca dos cartas.', time: [120, 150, 180], target: [50, 70, 90], Comp: Memory },
+  { id: 'puzle', es: 'Puzzle', hy: 'Փազլ', icon: '🧩', desc: ['Forma la imagen del estadio o de la ciudad.', 'Կազմիր մարզադաշտի կամ քաղաքի նկարը։'], how: 'Toca una pieza al lado del hueco.', time: [180, 200, 300], target: [60, 60, 60], Comp: Puzzle },
+  { id: 'escape', es: 'Escape Room', hy: 'Էսքեյփ ռում', icon: '🚪', desc: ['Resuelve los enigmas en español y sal de la habitación.', 'Լուծիր հանելուկներն իսպաներեն և դուրս եկ սենյակից։'], how: 'Toca los objetos y escribe el código.', time: [180, 180, 180], target: [60, 60, 60], Comp: EscapeRoom },
+  { id: 'dron', es: 'Drone Challenge', hy: 'Դրոնի մարտահրավեր', icon: '🚁', desc: ['Vuela y pasa por el anillo del color correcto.', 'Թռչիր և անցիր ճիշտ գույնի օղակով։'], how: 'Mantén pulsado (o Space) para subir.', time: [60, 60, 60], target: [50, 70, 90], create: dron },
+];
